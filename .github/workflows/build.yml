@@ -1,0 +1,26 @@
+
+name: Build Shadow Swap PSP Stage 1
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: pspdev/pspdev:latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Build EBOOT.PBP
+        run: |
+          echo "PSPDEV=$PSPDEV"
+          make
+
+      - name: Upload PSP build
+        uses: actions/upload-artifact@v4
+        with:
+          name: Shadow-Swap-PSP-Stage-1
+          path: EBOOT.PBP
+          if-no-files-found: error
