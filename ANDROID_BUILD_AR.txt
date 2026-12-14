@@ -1,0 +1,16 @@
+طريقة بناء Shadow Swap PSP من هاتف Android:
+
+1) أنشئ حساباً مجانياً في https://github.com إذا لم يكن لديك حساب.
+2) من GitHub اضغط + ثم New repository، وسمّه shadow-swap-psp-stage1.
+3) ارفع جميع محتويات هذا المجلد إلى المستودع، بما فيها المجلد المخفي .github.
+4) افتح تبويب Actions في المستودع.
+5) اختر Build Shadow Swap PSP Stage 1 ثم Run workflow.
+6) انتظر انتهاء البناء. إذا نجح، افتح صفحة التشغيل الناجح وانزل إلى Artifacts.
+7) نزّل Shadow-Swap-PSP-Stage-1.zip واستخرج منه EBOOT.PBP.
+8) على الهاتف أنشئ PSP/GAME/ShadowSwap/ وضع EBOOT.PBP داخله، ثم افتح PPSSPP.
+
+ملاحظات:
+- هذه طريقة بناء سحابية من الهاتف؛ لا تحتاج تثبيت PSPSDK محلياً.
+- ملف pspdev-master.zip الذي أرسلته هو مصدر بناء PSPDEV وليس تطبيق Android.
+- هذا المستودع يحاول بناء النموذج الأولي الموجود في main.c فقط؛ لا يحوّل مشروع Godot 4 الأصلي تلقائياً.
+- إذا فشل GitHub Actions، أرسل صورة سجل الخطأ لنحدد السبب. لم يتم اختبار هذا البناء بعد.
